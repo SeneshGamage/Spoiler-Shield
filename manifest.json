@@ -1,0 +1,31 @@
+{
+  "manifest_version": 3,
+  "name": "Spoiler Shield",
+  "version": "1.0",
+  "description": "Hides spoilers for any topic you choose from your feeds for a limited time.",
+  "permissions": ["storage", "alarms"],
+  "host_permissions": [
+    "https://api.anthropic.com/*",
+    "https://generativelanguage.googleapis.com/*",
+    "http://localhost:11434/*",
+    "https://x.com/*", "https://twitter.com/*",
+    "https://www.reddit.com/*", "https://old.reddit.com/*",
+    "https://www.facebook.com/*", "https://www.instagram.com/*",
+    "https://www.youtube.com/*", "https://www.tiktok.com/*",
+    "https://www.threads.net/*", "https://www.threads.com/*"
+  ],
+  "background": { "service_worker": "background.js" },
+  "content_scripts": [{
+    "matches": [
+      "https://x.com/*", "https://twitter.com/*",
+      "https://www.reddit.com/*", "https://old.reddit.com/*",
+      "https://www.facebook.com/*", "https://www.instagram.com/*",
+      "https://www.youtube.com/*", "https://www.tiktok.com/*",
+      "https://www.threads.net/*", "https://www.threads.com/*"
+    ],
+    "js": ["content.js"],
+    "css": ["shield.css"],
+    "run_at": "document_idle"
+  }],
+  "action": { "default_popup": "popup.html", "default_title": "Doomsday Shield" }
+}

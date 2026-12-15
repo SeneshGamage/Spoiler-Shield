@@ -1,0 +1,10 @@
+.ds-host { position: relative !important; }
+.ds-host.ds-hidden > *:not(.ds-overlay) { filter: blur(24px) brightness(0.4) !important; pointer-events: none !important; user-select: none !important; }
+.ds-overlay {
+  position: absolute; inset: 0; z-index: 2147483000;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px;
+  background: rgba(20,20,28,.85); color: #eee; font: 14px/1.3 system-ui, sans-serif; text-align: center; padding: 8px;
+}
+.ds-overlay button {
+  background: #6d28d9; color: #fff; border: 0; border-radius: 6px; padding: 6px 12px; cursor: pointer; font: inherit;
+}

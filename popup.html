@@ -1,0 +1,35 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+  body { width: 300px; font: 13px system-ui, sans-serif; padding: 12px; }
+  h1 { font-size: 15px; margin: 0 0 8px; }
+  button { margin: 2px 2px 2px 0; padding: 6px 10px; cursor: pointer; }
+  input[type=password], input[type=text], textarea { width: 100%; box-sizing: border-box; margin: 4px 0; }
+  textarea { height: 70px; }
+  #status { margin: 6px 0; font-weight: 600; }
+  small { color: #666; }
+</style></head>
+<body>
+  <h1>Spoiler Shield</h1>
+  <div id="status"></div>
+  <label>Topic to protect</label>
+  <input type="text" id="topic" placeholder="e.g. Avengers: Doomsday">
+  <label>Hours <input type="number" id="hours" value="48" min="1" style="width:60px"></label><br>
+  <button id="start">Start</button>
+  <button id="extend">+24h</button>
+  <button id="stop">Reveal / stop</button>
+  <hr>
+  <label><input type="checkbox" id="ai"> Use AI judge</label>
+  <select id="provider" style="width:100%;margin:4px 0">
+    <option value="gemini">Google Gemini (free tier)</option>
+    <option value="ollama">Ollama on this PC (free, private)</option>
+    <option value="anthropic">Anthropic (paid)</option>
+  </select>
+  <input type="text" id="model" placeholder="Model ID (e.g. a model marked Free)">
+  <input type="password" id="key" placeholder="API key (stored locally)">
+  <label>Keywords (one per line)</label>
+  <textarea id="kw"></textarea>
+  <button id="save">Save</button> <button id="clear">Clear keywords</button>
+  <br><small>Uncertain posts are hidden by default. Click "Show anyway" on any post.</small>
+  <script src="popup.js"></script>
+</body></html>
